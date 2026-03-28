@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* ── Premium Polish: Smooth Scrolling ── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Custom Selection ── */
+::selection {
+  background: rgba(255, 255, 255, 0.9);
+  color: #000;
+}
+
+/* ── Scrollbar Styling (desktop) ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ── Mobile Touch Optimization ── */
+@media (max-width: 768px) {
+  button, a, .interactive {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ── Input Focus Ring ── */
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2), 0 0 30px -10px rgba(255, 255, 255, 0.1);
+}
+
+/* ── Countdown Number Pulse ── */
+@keyframes countdownPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
