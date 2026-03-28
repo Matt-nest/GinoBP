@@ -297,6 +297,8 @@ export default function App() {
   const headerOpacity = useTransform(scrollY, [0, 200], [0, 1]);
   
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [formData, setFormData] = useState({
     name: '', status: '', weekends: [] as string[], format: '',
     budget: '', transport: '', activities: [] as string[], setup: [] as string[],
@@ -306,7 +308,36 @@ export default function App() {
   const handleCheckbox = (f: 'weekends' | 'activities' | 'setup', v: string) => setFormData(p => ({ ...p, [f]: p[f].includes(v) ? p[f].filter(x => x !== v) : [...p[f], v] }));
   const handleRadio = (f: keyof typeof formData, v: string) => setFormData(p => ({ ...p, [f]: v }));
   const handleText = (e: any) => setFormData(p => ({ ...p, [e.target.name]: e.target.value }));
-  const handleSubmit = (e: React.FormEvent) => { e.preventDefault(); setIsSubmitted(true); };
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitError('');
+
+    // Client-side validation
+    if (!formData.name.trim()) { setSubmitError('Please enter your name.'); return; }
+    if (!formData.status) { setSubmitError('Please select your status.'); return; }
+
+    setIsSubmitting(true);
+
+    try {
+      const res = await fetch('/api/submit-poll', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Something went wrong. Please try again.');
+      }
+
+      setIsSubmitted(true);
+    } catch (err: any) {
+      setSubmitError(err.message || 'Something went wrong. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
@@ -901,8 +932,33 @@ export default function App() {
 
                 <div className="pt-20 text-center relative pointer-events-auto">
                   <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-                  <MagneticButton primary onClick={() => {}} className="w-full md:w-auto px-24 py-6 shadow-[0_0_50px_-10px_rgba(255,255,255,0.3)]">
-                    <button type="submit" className="w-full font-medium text-xl">Submit</button>
+
+                  {/* Error message */}
+                  <AnimatePresence>
+                    {submitError && (
+                      <motion.p
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -8 }}
+                        className="text-red-400/80 text-sm font-light mb-6"
+                      >
+                        {submitError}
+                      </motion.p>
+                    )}
+                  </AnimatePresence>
+
+                  <MagneticButton primary onClick={() => {}} className={`w-full md:w-auto px-24 py-6 shadow-[0_0_50px_-10px_rgba(255,255,255,0.3)] ${isSubmitting ? 'opacity-50 pointer-events-none' : ''}`}>
+                    <button type="submit" disabled={isSubmitting} className="w-full font-medium text-xl flex items-center justify-center gap-3">
+                      {isSubmitting ? (
+                        <>
+                          <svg className="animate-spin h-5 w-5 text-white/70" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+                          </svg>
+                          Submitting…
+                        </>
+                      ) : 'Submit'}
+                    </button>
                   </MagneticButton>
                 </div>
               </motion.form>
