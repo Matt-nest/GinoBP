@@ -33,6 +33,10 @@ html {
   button, a, .interactive {
     -webkit-tap-highlight-color: transparent;
   }
+  html, body {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
+  }
 }
 
 /* ── Input Focus Ring ── */

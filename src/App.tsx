@@ -11,7 +11,7 @@ import { IMG_boardwalk_hand_in_hand, IMG_campfire_boys, IMG_chairs_lake, IMG_mou
 // Noise Texture (Film Grain)
 const GrainOverlay = () => (
   <div 
-    className="fixed inset-0 z-50 pointer-events-none opacity-[0.035] mix-blend-overlay"
+    className="fixed inset-0 z-50 pointer-events-none opacity-[0.035] md:mix-blend-overlay mix-blend-normal transform-gpu will-change-transform"
     style={{
       backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`
     }}
@@ -24,6 +24,7 @@ const DynamicCursor = () => {
   const [isHovering, setIsHovering] = useState(false);
 
   useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
     const handleMouseMove = (e: MouseEvent) => {
       setPosition({ x: e.clientX, y: e.clientY });
       const target = e.target as HTMLElement;
@@ -43,12 +44,12 @@ const DynamicCursor = () => {
           opacity: isHovering ? 0.5 : 0.8
         }}
         transition={{ type: "spring", stiffness: 400, damping: 28, mass: 0.2 }}
-        className="fixed w-10 h-10 border border-white/20 rounded-full z-[100] pointer-events-none hidden md:block mix-blend-screen"
+        className="fixed w-10 h-10 border border-white/20 rounded-full z-[100] pointer-events-none hidden md:block mix-blend-screen transform-gpu will-change-transform"
       />
       <motion.div
         animate={{ x: position.x - 400, y: position.y - 400 }}
         transition={{ type: "spring", stiffness: 60, damping: 30, mass: 1 }}
-        className="fixed w-[800px] h-[800px] rounded-full pointer-events-none hidden md:block z-0 mix-blend-screen"
+        className="fixed w-[800px] h-[800px] rounded-full pointer-events-none hidden md:block z-0 mix-blend-screen transform-gpu will-change-transform"
         style={{
           background: 'radial-gradient(circle at center, rgba(230,200,150,0.04) 0%, transparent 60%)'
         }}
@@ -65,6 +66,7 @@ const SpotlightCard = ({ children, className = "" }: { children: React.ReactNode
   const opacity = useSpring(0);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
     if (!divRef.current || isFocused) return;
     const rect = divRef.current.getBoundingClientRect();
     setPosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
@@ -346,9 +348,9 @@ export default function App() {
       <DynamicCursor />
 
       {/* Ambient Depth Elements */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden mix-blend-screen opacity-60">
-        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#1b120c] blur-[140px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] rounded-full bg-[#081711] blur-[150px]" />
+      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden md:mix-blend-screen mix-blend-normal opacity-60 transform-gpu will-change-transform">
+        <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] rounded-full bg-[#1b120c] md:blur-[140px] blur-[80px] transform-gpu will-change-transform" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] rounded-full bg-[#081711] md:blur-[150px] blur-[90px] transform-gpu will-change-transform" />
       </div>
 
       {/* Header */}
@@ -365,8 +367,8 @@ export default function App() {
       <section id="hero" className="relative h-screen w-full overflow-hidden flex flex-col">
         {/* Hero Background */}
         <motion.div 
-          style={{ y: heroY, scale: heroScale }} 
-          className="absolute inset-0 z-0"
+          style={{ y: heroY, scale: heroScale, transformOrigin: 'center center' }} 
+          className="absolute inset-0 z-0 transform-gpu will-change-transform"
         >
           <img 
             src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&q=80&w=2070" 
