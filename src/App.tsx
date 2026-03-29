@@ -5,6 +5,7 @@ import {
   Users, Wallet, Home, Check, MapPin, Heart
 } from 'lucide-react';
 import { IMG_boardwalk_hand_in_hand, IMG_campfire_boys, IMG_chairs_lake, IMG_mountains_georgia, IMG_pizza_selfie, IMG_seated_sand_portrait, IMG_sunset_kiss } from './embedded-images';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 
 // --- Shared Utilities & Hooks --- //
 
@@ -979,6 +980,7 @@ export default function App() {
           <span className="opacity-30 text-[10px] tracking-[0.4em] uppercase font-bold">Just keeping all of this in one place</span>
         </div>
       </footer>
+      <SpeedInsights />
     </div>
   );
 }
