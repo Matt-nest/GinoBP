@@ -302,7 +302,7 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
   const [formData, setFormData] = useState({
-    name: '', status: '', weekends: [] as string[], format: '',
+    name: '', email: '', phone: '', status: '', weekends: [] as string[], format: '',
     budget: '', transport: '', activities: [] as string[], setup: [] as string[],
     saturdayNight: '', strippers: '', depositTiming: '', depositAmount: '', anythingElse: ''
   });
@@ -810,14 +810,26 @@ export default function App() {
                 key="form" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, filter: 'blur(10px)' }}
                 onSubmit={handleSubmit} className="space-y-16"
               >
-                {/* 1. Name */}
+                {/* 1. Contact Info */}
                 <div className="space-y-6">
-                  <label className="block text-2xl font-light tracking-tight">Name</label>
-                  <input 
-                    type="text" name="name" required value={formData.name} onChange={handleText}
-                    className="w-full interactive bg-[#050505]/50 border border-white/10 rounded-2xl px-6 py-6 focus:outline-none focus:border-white/50 focus:bg-white/[0.05] transition-all text-xl font-light shadow-inner"
-                    placeholder="Your name"
-                  />
+                  <label className="block text-2xl font-light tracking-tight">Contact Info</label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input 
+                      type="text" name="name" required value={formData.name} onChange={handleText}
+                      className="w-full sm:col-span-2 interactive bg-[#050505]/50 border border-white/10 rounded-2xl px-6 py-6 focus:outline-none focus:border-white/50 focus:bg-white/[0.05] transition-all text-xl font-light shadow-inner"
+                      placeholder="Your name"
+                    />
+                    <input 
+                      type="email" name="email" required value={formData.email} onChange={handleText}
+                      className="w-full interactive bg-[#050505]/50 border border-white/10 rounded-2xl px-6 py-6 focus:outline-none focus:border-white/50 focus:bg-white/[0.05] transition-all text-xl font-light shadow-inner"
+                      placeholder="Email address"
+                    />
+                    <input 
+                      type="tel" name="phone" required value={formData.phone} onChange={handleText}
+                      className="w-full interactive bg-[#050505]/50 border border-white/10 rounded-2xl px-6 py-6 focus:outline-none focus:border-white/50 focus:bg-white/[0.05] transition-all text-xl font-light shadow-inner"
+                      placeholder="Phone number"
+                    />
+                  </div>
                 </div>
 
                 {/* Iterate normal form elements using PollOption precisely */}

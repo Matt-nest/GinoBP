@@ -4,6 +4,8 @@ import { Client } from '@notionhq/client';
 // Notion property types for the existing database schema
 interface PollPayload {
   name: string;
+  email: string;
+  phone: string;
   status: string;
   weekends: string[];
   format: string;
@@ -52,6 +54,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         'Name': {
           title: [{ text: { content: body.name.trim() } }],
         },
+        // Contact properties
+        ...(body.email?.trim() ? { 'Email': { email: body.email.trim() } } : {}),
+        ...(body.phone?.trim() ? { 'Phone number': { phone_number: body.phone.trim() } } : {}),
         // Select properties
         'Status': {
           select: body.status ? { name: body.status } : null,
