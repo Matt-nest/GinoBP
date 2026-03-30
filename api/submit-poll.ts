@@ -56,7 +56,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         },
         // Contact properties
         ...(body.email?.trim() ? { 'Email': { email: body.email.trim() } } : {}),
-        ...(body.phone?.trim() ? { 'Phone number': { phone_number: body.phone.trim() } } : {}),
+        ...(body.phone?.trim() ? { 'Phone': { phone_number: body.phone.trim() } } : {}),
         // Select properties
         'Status': {
           select: body.status ? { name: body.status } : null,
